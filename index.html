@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chase Market Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans">
+
+    <div class="min-h-screen flex flex-col">
+        
+        <header class="bg-gray-900 border-b border-gray-800 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <h1 class="text-xl font-bold tracking-wide text-indigo-400">CHASE MARKET HUB</h1>
+                <p class="text-xs text-gray-400">Automated SMS Verification & Accounts</p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+                <div class="bg-indigo-950/50 border border-indigo-800 px-4 py-2 rounded-lg w-full sm:w-auto text-center sm:text-left">
+                    <span class="block text-[10px] text-indigo-300 font-bold uppercase tracking-wider">Your Personal Funding Account</span>
+                    <span class="text-base font-black text-white tracking-wider">9920184711</span>
+                    <span class="block text-[11px] text-gray-400">Moniepoint Bank</span>
+                </div>
+
+                <div class="bg-gray-800 border border-gray-700 px-4 py-2.5 rounded-lg flex items-center space-x-3 w-full sm:w-auto justify-center">
+                    <span class="font-bold text-xl text-emerald-400">₦</span>
+                    <div>
+                        <span class="block text-[9px] text-gray-400 uppercase font-bold">Wallet Balance</span>
+                        <span class="font-black text-emerald-400 text-base" id="wallet-balance">4,500.00</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="p-6 max-w-6xl mx-auto w-full space-y-6">
+            
+            <section class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-lg">
+                <div class="flex items-center space-x-3 mb-4">
+                    <i class="fa-solid fa-comment-sms text-xl text-indigo-400"></i>
+                    <h2 class="text-lg font-bold">Buy Verification Number</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 font-semibold mb-1">Select Service</label>
+                        <select class="w-full bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white">
+                            <option>WhatsApp (₦450)</option>
+                            <option>Telegram (₦600)</option>
+                            <option>Google / Gmail (₦300)</option>
+                            <option>TikTok (₦250)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 font-semibold mb-1">Select Country</label>
+                        <select class="w-full bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white">
+                            <option>United States (+1)</option>
+                            <option>United Kingdom (+44)</option>
+                            <option>South Africa (+27)</option>
+                            <option>Ghana (+233)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="processOrder()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 rounded-lg text-sm transition">
+                            Generate Number
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-gray-900 border border-indigo-900/40 rounded-xl p-5 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        </span>
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-gray-300">Active Session Status</h3>
+                    </div>
+                </div>
+
+                <div class="bg-gray-950 p-4 rounded-lg border border-gray-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div>
+                        <span class="text-[11px] text-gray-500 block uppercase font-bold">Your Purchased Number</span>
+                        <span class="text-lg font-mono font-bold text-white" id="display-number">No Active Number Yet</span>
+                    </div>
+                    
+                    <div class="text-center sm:text-right">
+                        <span class="text-[11px] text-gray-500 block uppercase font-bold">Received OTP Code</span>
+                        <span class="text-2xl font-black font-mono text-emerald-400 tracking-widest" id="display-otp">--- ---</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-store text-indigo-400"></i> Accounts Store
+                </h2>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <span class="bg-pink-500/10 text-pink-400 text-xs font-bold px-2.5 py-1 rounded-md inline-block mb-2">Instagram</span>
+                            <h3 class="font-bold text-sm text-white">2021 Aged Account</h3>
+                            <p class="text-xs text-gray-400 mt-1">Clean history, phone verified, ready for marketing execution.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center">
+                            <span class="text-emerald-400 font-bold">₦7,500</span>
+                            <button onclick="alert('Account store payment integration coming next!')" class="bg-indigo-600 hover:bg-indigo-500 text-xs font-bold px-3 py-1.5 rounded-md">Buy Now</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-900 border border-gray-800 rounded-xl p-4 flex flex-col justify-between">
+                        <div>
+                            <span class="bg-sky-500/10 text-sky-400 text-xs font-bold px-2.5 py-1 rounded-md inline-block mb-2">Telegram</span>
+                            <h3 class="font-bold text-sm text-white">Fresh Session + Json (Pack of 3)</h3>
+                            <p class="text-xs text-gray-400 mt-1">Used for mass messaging or group adding scripts safely.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center">
+                            <span class="text-emerald-400 font-bold">₦2,200</span>
+                            <button onclick="alert('Account store payment integration coming next!')" class="bg-indigo-600 hover:bg-indigo-500 text-xs font-bold px-3 py-1.5 rounded-md">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function processOrder() {
+            const balanceText = document.getElementById('wallet-balance');
+            const numberText = document.getElementById('display-number');
+            const otpText = document.getElementById('display-otp');
+            
+            // Deduct ₦450 from ₦4,500
+            balanceText.innerText = "4,050.00";
+            
+            // Instantly display a virtual phone number in the status box
+            numberText.innerText = "+1 (213) 555-0192";
+            
+            // Set the OTP box to waiting status
+            otpText.innerText = "WAITING FOR SMS...";
+            
+            // Wait 5 seconds, then display a mock login code
+            setTimeout(function() {
+                otpText.innerText = "883 - 491";
+            }, 5000);
+        }
+    </script>
+
+</body>
+</html>
